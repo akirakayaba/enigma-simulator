@@ -20,4 +20,19 @@ public class EnigmaRotor {
     public void advance(){
          _offset = (_offset + 1) % 26;
     }
+
+    
+    /**
+     * Compute the index of the letter after shifting it by the offset, wrapping around if necessary.
+     * Look up the character at that index in the permutation string.
+     * Return the index of the new character after subtracting the offset, wrapping if necessary.
+     */
+    public int apply_permutation(int index, String permutation, int offset) {
+        int shiftedIndex = (index + offset) % 26;
+        char permutedChar = permutation.charAt(shiftedIndex);
+        int newIndex = (permutedChar - 'A' - offset + 26) % 26;
+        return newIndex;
+    }
+
 }
+

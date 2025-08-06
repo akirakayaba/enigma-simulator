@@ -88,6 +88,7 @@
         {
             int offset = rotors[index].get_offset();
             return String.valueOf((char) ('A' + offset));
+            
         }
 
     /**
@@ -99,8 +100,15 @@
         public void keyPressed(String key)
         {
             keyStates.put(key, true);
-            /* */
-            lampStates.put(key, true);
+            /* updated lamp state for milestone(#4) 
+             *rae I think there is a logical error here
+            */
+            int index = rotors[2].apply_permutation(key.charAt(0) - 'A', rotors[2].get_permutation(), rotors[2].get_offset());
+            char lampChar = (char) ('A' + index);
+            lampStates.put(String.valueOf(lampChar), true);
+            // Update the lamp state for the pressed key
+            //this is the old lamp state before milestone (#4)
+            //lampStates.put(key, true);
             this.update(); // Notify views of the key press
         }
 
@@ -114,7 +122,10 @@
         {
             keyStates.put(key, false);
             /* */
-            lampStates.put(key, false);
+             int index = rotors[2].apply_permutation(key.charAt(0) - 'A', rotors[2].get_permutation(), rotors[2].get_offset());
+            char lampChar = (char) ('A' + index);
+            lampStates.put(String.valueOf(lampChar), false);
+           // lampStates.put(key, false);
             this.update(); // Notify views of the key release
         }
 
