@@ -5,7 +5,7 @@
      * NOTE: this class holds the main method for the application.
      * BASE CODE Coders: Eric Roberts and Jed Rembold, Willamette University, OR
      * 
-     * PROJECT CODER(S): PUT YOUR NAME(S) AND SECTION NUMBER(S) HERE
+     * PROJECT CODER(S): Raghav Dhawan(1191209)-(04)
      * Date:
      */
 
@@ -97,20 +97,42 @@
      * @param key The key the user pressed as a one-character string
      */
 
-        public void keyPressed(String key)
-        {
-            keyStates.put(key, true);
-            /* updated lamp state for milestone(#4) 
-             *rae I think there is a logical error here
-            */
-            int index = rotors[2].apply_permutation(key.charAt(0) - 'A', rotors[2].get_permutation(), rotors[2].get_offset());
-            char lampChar = (char) ('A' + index);
-            lampStates.put(String.valueOf(lampChar), true);
-            // Update the lamp state for the pressed key
-            //this is the old lamp state before milestone (#4)
-            //lampStates.put(key, true);
-            this.update(); // Notify views of the key press
+   public void keyPressed(String key) {
+    keyStates.put(key, true);
+
+
+    boolean carry = rotors[2].advance();  
+
+    if (carry) {
+        carry = rotors[1].advance();
+       
+        if (carry) {
+            rotors[0].advance();
         }
+    }
+
+    int index = key.charAt(0) - 'A';
+
+    index = rotors[2].apply_permutation(index, rotors[2].get_permutation(), rotors[2].get_offset());
+    index = rotors[1].apply_permutation(index, rotors[1].get_permutation(), rotors[1].get_offset());
+    index = rotors[0].apply_permutation(index, rotors[0].get_permutation(), rotors[0].get_offset());
+
+    char reflectedChar = EnigmaConstants.REFLECTOR_PERMUTATION.charAt(index);
+    index = reflectedChar - 'A';
+
+    index = rotors[0].applyInversePermutation(index);
+    index = rotors[1].applyInversePermutation(index);
+    index = rotors[2].applyInversePermutation(index);
+
+    char encryptedChar = (char) ('A' + index);
+
+    lampStates.put(String.valueOf(encryptedChar), true);
+
+System.out.printf("\nThe input is : %s → Encrypted to : %s\n", key, encryptedChar);
+
+    update(); 
+}
+
 
     /**
      * Called automatically by the view when the specified key is released.
@@ -118,16 +140,17 @@
      * @param key The key the user released as a one-character string
      */
 
-        public void keyReleased(String key)
-        {
-            keyStates.put(key, false);
-            /* */
-             int index = rotors[2].apply_permutation(key.charAt(0) - 'A', rotors[2].get_permutation(), rotors[2].get_offset());
-            char lampChar = (char) ('A' + index);
-            lampStates.put(String.valueOf(lampChar), false);
-           // lampStates.put(key, false);
-            this.update(); // Notify views of the key release
-        }
+       public void keyReleased(String key)
+{
+    keyStates.put(key, false);
+
+    // Turn off all lamps (since only one lights at a time)
+    for (char ch = 'A'; ch <= 'Z'; ch++) {
+        lampStates.put(String.valueOf(ch), false);
+    }
+
+    update(); // Notify the views to repaint
+}
 
     /**
      * Called automatically by the view when the rotor at the specified
