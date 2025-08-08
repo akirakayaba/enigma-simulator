@@ -106,7 +106,6 @@ class EnigmaCanvas extends JComponent implements MouseListener
         {
         		//make sure you have the image file in the "images" sub-folder of your EnigmaProject folder
             Image topView = ImageIO.read(new File("images/EnigmaTopView.png"));
-            
             g.drawImage(topView, 0, 0, this);
         } 
         catch (IOException ex)

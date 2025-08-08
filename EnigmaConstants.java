@@ -54,7 +54,7 @@ public class EnigmaConstants
         "AJDKSIRUXBLHWTMCQGZNPYFVOE",  /* Permutation for medium rotor    */
         "BDFHJLCPRTXVZNYEIWGAKMUSQO"   /* Permutation for fast rotor      */
     };
-    
+
     public static final String REFLECTOR_PERMUTATION =
     		"IXUHFEZDAOMTKQJWNSRLCYPBVG";
 

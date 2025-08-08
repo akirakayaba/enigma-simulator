@@ -1,80 +1,64 @@
-    /**
-     * Program Name: EnigmaRotor.java
-     * Purpose: This class defines the EnigmaRotor class, which represents a rotor in the Enigma machine.
-     * It includes methods for applying permutations, advancing the rotor, and inverting the permutation.
-     * PROJECT CODER(S): Raghav Dhawan(1191209)-(04) Rahul Krishna Anilkumar
-     * Vihar()-(03)
-     * Date: August 8, 2025
-     */
+/**
+ * Program Name: EnigmaRotor.java
+ * Purpose: This class defines the EnigmaRotor class, which represents a rotor
+ * in the Enigma machine.
+ * It includes methods for applying permutations, advancing the rotor, and
+ * inverting the permutation.
+ * PROJECT CODER(S): Raghav Dhawan(1191209)-(04) Rahul Krishna Anilkumar Vihar([STUDENT_NUMBER])-(03)
+ * Date: August 8, 2025
+ */
 
 public class EnigmaRotor {
-    //this is supposed to be a string not an array of strings(aka chars)
-    public String _PERMUTATIONS;
-    public int _offset;
+    private String _PERMUTATIONS;
+    private String _RtoL_PERMUTATION;
+    private String _LtoR_PERMUTATION;
+    private int _offset;
 
-    //constructor
+    // Constructor - compute inverse once as per Milestone 5 spec
     public EnigmaRotor(String permutation) {
-
         this._PERMUTATIONS = permutation;
-        this._offset = 0; 
+        this._RtoL_PERMUTATION = permutation;
+        // Compute inverse permutation once in constructor (Milestone 5)
+        this._LtoR_PERMUTATION = EnigmaModel.invert_key(permutation);
+        this._offset = 0;
     }
 
-    //This method returns the current offset of the rotor.
-    public int get_offset(){
+    public int get_offset() {
         return _offset;
     }
 
-    //This method returns the permutation string of the rotor.
-    public String get_permutation(){
+    // Getter for permutation (rotor wiring)
+    public String getPermutation() {
         return _PERMUTATIONS;
     }
 
-    //I changed this method to return a boolean instead of a void for milestone 6 
-    //so that ik when the  medium and slow rotor has to be advanced
-    public Boolean advance(){
-         _offset = (_offset + 1) % 26;
-         return _offset == 0; // Return true if we wrapped around
+    // Advance the rotor by 1 (wrap back to 0 at 26)
+    // Returns true if rotor completed full revolution (for carry propagation)
+    public boolean advance() {
+        _offset = (_offset + 1) % 26;
+        return _offset == 0; // Return true if we wrapped around
     }
 
-    
-    /**
-     * Compute the index of the letter after shifting it by the offset, wrapping around if necessary.
-     * Look up the character at that index in the permutation string.
-     * Return the index of the new character after subtracting the offset, wrapping if necessary.
-     */
-    public int apply_permutation(int index, String permutation, int offset) {
+    // Core permutation method as specified in Milestone 4
+    public int applyPermutation(int index, String permutation, int offset) {
         int shiftedIndex = (index + offset) % 26;
         char permutedChar = permutation.charAt(shiftedIndex);
         int newIndex = (permutedChar - 'A' - offset + 26) % 26;
         return newIndex;
     }
 
-
-// This method inverts the permutation string to get the inverse path.
-    // It creates a new string with each char swapped according to the permutation.
-public static String invertPermutation(String permutation) {
-    char[] inverse = new char[26];
-
-    for (int i = 0; i < 26; i++) {
-        char _intial = (char) ('A' + i);
-        char _target = permutation.charAt(i);
-        inverse[_target - 'A'] = _intial;
+    // Optimized inverse permutation - uses pre-computed inverse
+    public int applyInversePermutation(int index) {
+        return applyPermutation(index, _LtoR_PERMUTATION, _offset);
     }
 
-    return new String(inverse);
-}
-// This method applies the inverse permutation to the input index.
-// It shifts the index by the rotor's offset, applies the inverse permutation, and returns the result.
-public int applyInversePermutation(int index) {
-   //using the method above
-    String inversePerm = invertPermutation(_PERMUTATIONS);
+    // Convenience methods that use stored permutations with current offset
+    public int right_to_left(int index) {
+        return applyPermutation(index, _RtoL_PERMUTATION, _offset);
+    }
 
-    int shiftedIndex = (index + _offset) % 26;
-    char resultChar = inversePerm.charAt(shiftedIndex);
-    int resultIndex = resultChar - 'A';
-    return (resultIndex - _offset + 26) % 26;
-}
-
-            
+    public int left_to_right(int index) {
+        return applyPermutation(index, _LtoR_PERMUTATION, _offset);
+    }
 }
 
