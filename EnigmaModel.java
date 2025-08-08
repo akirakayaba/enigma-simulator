@@ -5,32 +5,42 @@
      * NOTE: this class holds the main method for the application.
      * BASE CODE Coders: Eric Roberts and Jed Rembold, Willamette University, OR
      * 
-     * PROJECT CODER(S): Raghav Dhawan(1191209)-(04)
-     * Date:
+     * PROJECT CODER(S): Raghav Dhawan(1191209)-(04) Rahul Krishna Anilkumar Vihar()-(03)
+     * Date: August 8, 2025
      */
 
     import java.util.ArrayList;
+    //importing hashmap to store key and lamp states
     import java.util.HashMap;
 
     public class EnigmaModel 
     {
-        /* Private instance variables */
+        //Private instance variables
     private ArrayList<EnigmaView> views;
+    //These hold the state of the keys and lamps
     private HashMap<String, Boolean> keyStates;
     private HashMap<String, Boolean> lampStates;
+    //Array to hold the rotors
+    // Each rotor is an instance of the EnigmaRotor class
     private EnigmaRotor[] rotors;
 
+    // Constructor for the EnigmaModel class
         public EnigmaModel() 
         {
-            rotors = new EnigmaRotor[3];
+            //Initializing the array of rotors
+            rotors = new EnigmaRotor[EnigmaConstants.N_ROTORS];
 
-            for(int i = 0; i < 3; i++){ rotors[i] = new EnigmaRotor(EnigmaConstants.ROTOR_PERMUTATIONS[i]); }
+            for(int i = 0; i < EnigmaConstants.N_ROTORS; i++){ 
+                rotors[i] = new EnigmaRotor(EnigmaConstants.ROTOR_PERMUTATIONS[i]);
+             }
+            // Initialize the views and states
             views = new ArrayList<EnigmaView>();
+            //String holds the key and the boolean holds the state of the key
             keyStates = new HashMap<String, Boolean>();
             lampStates = new HashMap<String, Boolean>();
-        }
+        }// end constructor 
 
-    /**
+    /**Pregiven
      * Adds a view to this model.
      *
      * @param view The view being added
@@ -41,7 +51,7 @@
             views.add(view);
         }
 
-    /**
+    /**Pregiven
      * Sends an update request to all the views.
      */
 
@@ -62,6 +72,7 @@
         public boolean isKeyDown(String letter)
         {
            Boolean state = keyStates.get(letter);
+           //checks if the state is not null and returns true if it is pressed
             return state != null && state;
         }
 
@@ -77,6 +88,8 @@
             return state != null && state; 
         }
 
+
+        
     /**
      * Returns the letter visible through the rotor at the specified inded.
      *
@@ -98,15 +111,16 @@
      */
 
    public void keyPressed(String key) {
+    //Making the key pressed true turning it red.
     keyStates.put(key, true);
 
-
-    boolean carry = rotors[2].advance();  
-
-    if (carry) {
-        carry = rotors[1].advance();
-       
-        if (carry) {
+//Using the advance method to move the rotors the rightmost always moves
+    boolean progress = rotors[2].advance();  
+//moving middle rotor
+    if (progress) {
+        progress = rotors[1].advance();
+       //moving slowest rotor
+        if (progress) {
             rotors[0].advance();
         }
     }
@@ -128,7 +142,7 @@
 
     lampStates.put(String.valueOf(encryptedChar), true);
 
-System.out.printf("\nThe input is : %s → Encrypted to : %s\n", key, encryptedChar);
+System.out.printf("The input is : %s -> Encrypted to : %s\n", key, encryptedChar);
 
     update(); 
 }
@@ -139,17 +153,17 @@ System.out.printf("\nThe input is : %s → Encrypted to : %s\n", key, encryptedC
      *
      * @param key The key the user released as a one-character string
      */
-
-       public void keyReleased(String key)
+ public void keyReleased(String key)
 {
+    //putting the key released to false turning it back to norml
     keyStates.put(key, false);
 
-    // Turn off all lamps (since only one lights at a time)
+    // Turning off all lamps 
     for (char ch = 'A'; ch <= 'Z'; ch++) {
         lampStates.put(String.valueOf(ch), false);
     }
 
-    update(); // Notify the views to repaint
+    update(); 
 }
 
     /**
@@ -161,7 +175,7 @@ System.out.printf("\nThe input is : %s → Encrypted to : %s\n", key, encryptedC
 
         public void rotorClicked(int index) 
         {
-             rotors[index].advance();
+             rotors[index].advance();// increse the rotor setting
              this.update(); // Notify views of the rotor change
         }
 

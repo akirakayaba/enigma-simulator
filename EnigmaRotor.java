@@ -1,18 +1,30 @@
+    /**
+     * Program Name: EnigmaRotor.java
+     * Purpose: This class defines the EnigmaRotor class, which represents a rotor in the Enigma machine.
+     * It includes methods for applying permutations, advancing the rotor, and inverting the permutation.
+     * PROJECT CODER(S): Raghav Dhawan(1191209)-(04) Rahul Krishna Anilkumar
+     * Vihar()-(03)
+     * Date: August 8, 2025
+     */
+
 public class EnigmaRotor {
     //this is supposed to be a string not an array of strings(aka chars)
     public String _PERMUTATIONS;
     public int _offset;
 
+    //constructor
     public EnigmaRotor(String permutation) {
 
         this._PERMUTATIONS = permutation;
         this._offset = 0; 
     }
 
+    //This method returns the current offset of the rotor.
     public int get_offset(){
         return _offset;
     }
 
+    //This method returns the permutation string of the rotor.
     public String get_permutation(){
         return _PERMUTATIONS;
     }
